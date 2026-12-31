@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviewbot</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Reviewbot</h1>
+    <div class="who">
+      <label for="user">User name</label>
+      <input id="user" maxlength="100" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="privacy">
+    </div>
+  </header>
+  <p id="privacy" class="note">There are no passwords: anyone who enters your user name can read your reviews. Don’t paste secrets.</p>
+
+  <div class="columns">
+    <main>
+      <form id="form">
+        <label for="code">Code to review</label>
+        <textarea id="code" rows="14" spellcheck="false" autocapitalize="none" autocomplete="off"></textarea>
+        <div class="row">
+          <button id="submit" type="submit">Review code</button>
+          <p id="status" role="status"></p>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+
+      <article id="result" tabindex="-1" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">Review</h2>
+        <p id="result-date" class="note"></p>
+        <div id="result-review"></div>
+        <h3>Code</h3>
+        <pre id="result-code" tabindex="0"></pre>
+      </article>
+    </main>
+
+    <aside aria-labelledby="history-title">
+      <h2 id="history-title">Past reviews</h2>
+      <label for="search">Search code and reviews</label>
+      <input id="search" type="search" maxlength="200" autocomplete="off">
+      <p id="history-status" class="note" role="status"></p>
+      <ul id="history"></ul>
+      <button id="more" type="button" class="secondary" hidden>Show more</button>
+    </aside>
+  </div>
+</body>
+</html>
